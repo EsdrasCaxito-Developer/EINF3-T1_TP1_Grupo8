@@ -23,19 +23,20 @@ contatos* inserir(char *nome, char *telefone, char *email, contatos* co){
 		strcpy(novo->nome, nome);
 		strcpy(novo->telefone, telefone);
 		strcpy(novo->email, email);
-		novo->prox = NULL;
+		novo->prox = co;
 		
-		if(co == NULL) return novo;
+		if(co == NULL || (int)co->nome[0] > (int) nome[0]) return novo;
 		
 		contatos* aux = co;
 		
-		while(aux->prox){
-			
+		while(aux->prox && (int) aux->prox->nome[0] < (int) nome[0]){
 			if(strcmp(novo->nome, aux->nome) == 0) return co; // Não vai gravar contatos com o mesmo nome
 			aux = aux->prox;
 		}
 		
+		novo->prox = aux->prox;
 		aux->prox = novo;
+		
 		return co;
 	}
 }
