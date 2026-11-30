@@ -9,7 +9,9 @@ lista que o grupo considerar mais apropriado.
 typedef struct c contatos;
 
 contatos* inserir(char *nome, char *telefone, char *email, contatos* co);
+contatos* pesquisar(contatos* co, char *nome);
 contatos* remover(contatos* co, char *nome);
 contatos* liberar(contatos* co);
 
 void mostrar(contatos* co);
+void mostrarContato(contatos* co);

@@ -40,6 +40,14 @@ contatos* inserir(char *nome, char *telefone, char *email, contatos* co){
 	}
 }
 
+contatos* pesquisar(contatos* co, char *nome){
+	if(co){
+		while(co && strcmp(co->nome, nome) != 0) co = co->prox;
+	}
+	
+	return co;
+}
+
 contatos* remover(contatos* co, char *nome){
 	contatos* r = NULL;
 	
@@ -82,4 +90,11 @@ void mostrar(contatos* co){
 	printf("\n======================================\n");
 	
 	mostrar(co->prox);
+}
+
+void mostrarContato(contatos* co){
+	printf("\nNome:     %s", co->nome);
+	printf("\nTelefone: %s", co->telefone);
+	printf("\nEmail:    %s", co->email);
+	printf("\n======================================\n");
 }

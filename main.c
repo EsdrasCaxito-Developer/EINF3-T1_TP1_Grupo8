@@ -6,7 +6,7 @@
 
 int main(int argc, char *argv[]) {
 	
-	contatos* co = NULL;
+	contatos *co = NULL, *contato = NULL;
 	char nome[50], telefone[15], email[50];
 	
 	int rs;
@@ -17,9 +17,10 @@ int main(int argc, char *argv[]) {
 		printf("\n=======================\n");
 		printf("\n1-Inserir");
 		printf("\n2-Remover");
-		printf("\n3-Mostrar");
-		printf("\n4-Liberar");
-		printf("\n5-Sair");	
+		printf("\n3-Pesquisar contato");
+		printf("\n4-Mostrar");
+		printf("\n5-Liberar");
+		printf("\n6-Sair");	
 		printf("\n=======================\n");
 		scanf("%d", &rs);
 		printf("\n=======================\n");
@@ -43,18 +44,26 @@ int main(int argc, char *argv[]) {
 				co = remover(co, nome);
 				break;
 			case 3:
+				printf("\nInforme o nome:     ");
+				scanf("%s", nome);
+				contato = pesquisar(co, nome);
+				
+				if(contato) mostrarContato(contato);
+				else printf("\nNao encontrado");
+				break;
+			case 4:
 				if(co){
 					mostrar(co);
 				}
 				else printf("\nLista Vazia");
 				break;
-			case 4:
+			case 5:
 				co = liberar(co);
 				break;
 		}
 		printf("\n\n");
 		system("pause");
-	}while(rs != 5);
+	}while(rs != 6);
 	
 	return 0;
 }
