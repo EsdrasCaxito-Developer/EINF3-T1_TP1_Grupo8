@@ -1,0 +1,85 @@
+#include<stdio.h>
+#include<stdlib.h>
+#include<string.h>
+#include "contatos.h"
+
+/*
+Agenda de contactos. Cada contacto tem nome, telefone e email. Mantém a
+lista ordenada por nome e implementa: inserir (sem aceitar nomes repetidos),
+pesquisar por nome, remover por nome, listar todos e libertar a lista. Usando
+TAD conforme aprendido nas aulas implemente a agenda usando o tipo de
+lista que o grupo considerar mais apropriado.
+*/
+
+struct c{
+	char nome[50], telefone[15], email[50];
+	struct c* prox;
+};
+
+contatos* inserir(char *nome, char *telefone, char *email, contatos* co){
+	contatos* novo = (contatos*) malloc(sizeof(contatos));
+	
+	if(novo){
+		strcpy(novo->nome, nome);
+		strcpy(novo->telefone, telefone);
+		strcpy(novo->email, email);
+		novo->prox = NULL;
+		
+		if(co == NULL) return novo;
+		
+		contatos* aux = co;
+		
+		while(aux->prox){
+			
+			if(strcmp(novo->nome, aux->nome) == 0) return co; // Não vai gravar contatos com o mesmo nome
+			aux = aux->prox;
+		}
+		
+		aux->prox = novo;
+		return co;
+	}
+}
+
+contatos* remover(contatos* co, char *nome){
+	contatos* r = NULL;
+	
+	if(co){
+		if(strcmp(co->nome, nome) == 0){
+			r = co;
+			co = r->prox;
+		}
+		else{
+			contatos* aux = co;
+			
+			while(aux->prox && strcmp(aux->prox->nome, nome) != 0) aux = aux->prox;
+			
+			if(aux->prox){
+				r = aux->prox;
+				aux->prox = r->prox;
+			}
+		}
+		
+		free(r);
+		return co;
+	}
+}
+
+contatos* liberar(contatos* co){
+	if(co == NULL)	 return co;
+	
+	liberar(co->prox);
+	
+	free(co);
+	return NULL;
+}
+
+void mostrar(contatos* co){
+	if(co == NULL) return;
+	
+	printf("\nNome:     %s", co->nome);
+	printf("\nTelefone: %s", co->telefone);
+	printf("\nEmail:    %s", co->email);
+	printf("\n======================================\n");
+	
+	mostrar(co->prox);
+}
