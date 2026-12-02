@@ -16,6 +16,7 @@ struct c{
 	struct c* prox;
 };
 
+/*
 contatos* inserir(char *nome, char *telefone, char *email, contatos* co){
 	contatos* novo = (contatos*) malloc(sizeof(contatos));
 	
@@ -40,7 +41,23 @@ contatos* inserir(char *nome, char *telefone, char *email, contatos* co){
 		return co;
 	}
 }
-
+*/
+contatos* inserir(char *nome, char *telefone, char *email, contatos* co){
+	if(co==NULL || co->nome[0] > nome[0]){
+		contatos* novo = (contatos*) malloc(sizeof(contatos));
+		
+		strcpy(novo->nome, nome);
+		strcpy(novo->telefone, telefone);
+		strcpy(novo->email, email);
+		novo->prox = co;
+		
+		return novo;
+	}
+	
+	co->prox = inserir(nome, telefone, email, co->prox);
+	return co;	
+}
+/*
 contatos* pesquisar(contatos* co, char *nome){
 	if(co){
 		while(co && strcmp(co->nome, nome) != 0) co = co->prox;
@@ -48,7 +65,15 @@ contatos* pesquisar(contatos* co, char *nome){
 	
 	return co;
 }
+*/
+contatos* pesquisar(contatos* co, char *nome){
+	if(co == NULL) return co;
+	else if(strcmp(co->nome, nome) == 0) return co;
+	
+	pesquisar(co->prox, nome);
+}
 
+/*
 contatos* remover(contatos* co, char *nome){
 	contatos* r = NULL;
 	
@@ -71,6 +96,21 @@ contatos* remover(contatos* co, char *nome){
 		free(r);
 		return co;
 	}
+}
+*/
+contatos* remover(contatos* co, char *nome){
+	contatos* r = NULL;
+	
+	if(co == NULL) return co;
+	else if(strcmp(co->nome, nome) == 0){
+		r = co;	
+		co = r->prox;
+		free(r);
+		return co;
+	}
+	
+	co->prox = remover(co->prox, nome);
+	return co;
 }
 
 contatos* liberar(contatos* co){
