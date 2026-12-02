@@ -57,7 +57,7 @@ EINFT1_TP1_Grupo8/
 <br>
 <img src="./imgs/Captura de Tela (324).png">
 <br>
-<img src="./imgs/Captura d e Tela (325).png">
+<img src="./imgs/Captura de Tela (325).png">
 
 ---
 
