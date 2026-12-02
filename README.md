@@ -41,24 +41,23 @@ O projeto segue a organização modular exigida, separando a definição do TAD 
 
 ```text
 EINFT1_TP1_Grupo8/
-├── agenda.h      # Ficheiro de cabeçalho (assinaturas das funções e estruturas do TAD)
-├── agenda.c      # Implementação das operações da lista ligada
-├── main.c        # Programa principal para testar e interagir com o TAD
-└── README.md     # Documentação do projeto
+├── contatos.h      # Ficheiro de cabeçalho (assinaturas das funções e estruturas do TAD)
+├── contatos.c      # Implementação das operações da lista ligada
+├── main.c          # Programa principal para testar e interagir com o TAD
+└── README.md       # Documentação do projeto
 ```
-
-*(Nota: Ajuste os nomes dos ficheiros `.h` e `.c` acima caso o grupo tenha adotado outra nomenclatura).*
 
 ---
 
-## 🖼️ Imagens
-<img src="./imgs/Captura de Tela (318).png">
+## 🖼️ 
+
+<img src="./imgs/Captura de Tela (322).png">
 <br>
-<img src="./imgs/Captura de Tela (319).png">
+<img src="./imgs/Captura de Tela (323).png">
 <br>
-<img src="./imgs/Captura de Tela (320).png">
+<img src="./imgs/Captura de Tela (324).png">
 <br>
-<img src="./imgs/Captura de Tela (321).png">
+<img src="./imgs/Captura d e Tela (325).png">
 
 ---
 
