@@ -64,7 +64,7 @@ EINFT1_TP1_Grupo8/
 ## 👥 Autores (Grupo 8)
 
 * **Elemento 1:** Florença K. Vipanda - 20252057
-* **Elemento 2:** Finéias Mahinge - [Número de Estudante]
+* **Elemento 2:** Finéias Mahinge - 20253625
 * **Elemento 3:** Esdras Domingos - 20252666
 
 ---
